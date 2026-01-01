@@ -7,7 +7,7 @@ const requireAuth = (req, res, next) => {
 
   // Check if token exists and is verified
   if (token) {
-    jwt.verify(token, 'mysecretkey', async (err, decodedToken) => {
+    jwt.verify(token, process.env.JWT_SECRET, async (err, decodedToken) => {
       if (err) {
         console.error('Token verification error:', err);
         res.redirect('/overview');

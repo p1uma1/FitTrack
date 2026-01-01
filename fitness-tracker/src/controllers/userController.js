@@ -1,5 +1,5 @@
 const User = require('../models/user');
-const Report = require('../models/Report'); 
+const Report = require('../models/Report');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
@@ -49,16 +49,6 @@ const createToken = (id) => {
 const handleErrors = (err) => {
   let errors = { email: '', password: '' };
 
-  // Incorrect email
-  if (err.message === 'incorrect email') {
-    errors.email = 'that email is not registered';
-  }
-
-  // Incorrect password
-  if (err.message === 'incorrect password') {
-    errors.password = 'that password is incorrect';
-  }
-
   // Duplicate email error
   if (err.code === 11000) {
     errors.email = 'That email is already registered';
@@ -66,11 +56,17 @@ const handleErrors = (err) => {
   }
 
   // Validation errors
-  if (err.message.includes('User validation failed')) {
+  if (err.name === 'ValidationError') {
     Object.values(err.errors).forEach(({ properties }) => {
-      errors[properties.path] = properties.message;
+      if (properties) {
+        errors[properties.path] = properties.message;
+      }
     });
   }
+
+  // Fallback for custom error messages
+  if (err.message === 'incorrect email') errors.email = 'that email is not registered';
+  if (err.message === 'incorrect password') errors.password = 'that password is incorrect';
 
   return errors;
 };
@@ -79,9 +75,16 @@ const registerUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-      return res.status(400).json({ message: 'User already exists' });
+      return res.status(400).json({
+        message: 'User already exists',
+        errors: { email: 'That email is already registered' }
+      });
     }
 
     const newUser = new User({ email, password });
@@ -92,7 +95,9 @@ const registerUser = async (req, res) => {
       await createInitialReports(savedUser._id);
     } catch (err) {
       console.log('Initializing reports failed:', err.message);
-      return res.status(500).json({ message: 'Failed to initialize reports.' });
+      // We don't necessarily want to fail registration if reports fail, 
+      // but if we do, we should handle it. For now, let's keep it consistent.
+      return res.status(500).json({ message: 'User created but failed to initialize reports.' });
     }
 
     console.log('User and reports saved successfully');
@@ -107,7 +112,14 @@ const registerUser = async (req, res) => {
 
     res.status(201).json({ user: savedUser._id });
   } catch (error) {
+    console.error('Registration error:', error);
     const errors = handleErrors(error);
+
+    // Check if any specific errors were found
+    if (errors.email || errors.password) {
+      return res.status(400).json({ errors });
+    }
+
     res.status(500).json({ message: 'Something went wrong', errors });
   }
 };
@@ -124,8 +136,8 @@ const loginUser = async (req, res) => {
       if (auth) {
         // Generate JWT
         const token = createToken(existingUser._id);
-        res.cookie('jwt', token, { 
-          httpOnly: true, 
+        res.cookie('jwt', token, {
+          httpOnly: true,
           maxAge: maxAge * 1000,
           sameSite: 'Lax', // Helps with CSRF protection
           secure: process.env.NODE_ENV === 'production' // Set secure flag in production
@@ -141,14 +153,14 @@ const loginUser = async (req, res) => {
     }
   } catch (error) {
     const errors = handleErrors(error);
-    console.log("err msg: ",errors.password);
+    console.log("err msg: ", error);
     return res.status(400).json({ errors });
   }
 };
 
-const logout= (req,res)=>{
+const logout = (req, res) => {
   res.cookie('jwt', '', { maxAge: 1 }); // Clear the JWT token
   res.status(200).json({ message: 'Logged out successfully' });
 }
 
-module.exports = { registerUser, loginUser ,logout};
+module.exports = { registerUser, loginUser, logout };

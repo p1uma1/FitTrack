@@ -1,0 +1,122 @@
+[
+    {
+        "workoutType": "chest",
+        "name": "Barbell Bench Press",
+        "description": "A classic chest exercise for overall bulk and strength.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-woman-trains-chest-muscles-260nw-2172772529.jpg"
+    },
+    {
+        "workoutType": "chest",
+        "name": "Incline Dumbbell Press",
+        "description": "Focuses on the upper portion of the chest muscles.",
+        "imageURL": "https://image.shutterstock.com/image-photo/handsome-young-man-doing-dumbbell-260nw-1925345714.jpg"
+    },
+    {
+        "workoutType": "chest",
+        "name": "Chest Dips",
+        "description": "Targets the lower chest and triceps.",
+        "imageURL": "https://image.shutterstock.com/image-photo/strong-bodybuilder-workout-arms-power-260nw-2191942005.jpg"
+    },
+    {
+        "workoutType": "back",
+        "name": "Lat Pulldown",
+        "description": "Builds width in the back by targeting the latissimus dorsi.",
+        "imageURL": "https://image.shutterstock.com/image-photo/dedicated-serious-fit-woman-sweat-260nw-1959828556.jpg"
+    },
+    {
+        "workoutType": "back",
+        "name": "Bent-Over Barbell Row",
+        "description": "A fundamental movement for back thickness and strength.",
+        "imageURL": "https://image.shutterstock.com/image-vector/man-doing-bent-over-barbell-260nw-1955931211.jpg"
+    },
+    {
+        "workoutType": "back",
+        "name": "Deadlift",
+        "description": "A compound movement that builds the entire posterior chain.",
+        "imageURL": "https://image.shutterstock.com/image-photo/sporty-man-bodybuilder-powerlifter-exercising-260nw-1970678663.jpg"
+    },
+    {
+        "workoutType": "legs",
+        "name": "Barbell Squats",
+        "description": "The king of leg exercises for building quadriceps and glutes.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-asian-man-does-dumbbell-260nw-2137089405.jpg"
+    },
+    {
+        "workoutType": "legs",
+        "name": "Dumbbell Lunges",
+        "description": "Excellent for leg stability and targetting the glutes.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-asian-man-does-dumbbell-260nw-2137089405.jpg"
+    },
+    {
+        "workoutType": "arms",
+        "name": "Bicep Curls",
+        "description": "Classic isolation exercise for building bicep peaks.",
+        "imageURL": "https://image.shutterstock.com/image-photo/young-handsome-muscular-man-exercising-260nw-2184654515.jpg"
+    },
+    {
+        "workoutType": "arms",
+        "name": "Triceps Pushdown",
+        "description": "Isolates the triceps for better arm definition.",
+        "imageURL": "https://image.shutterstock.com/image-photo/overhead-triceps-extension-exercise-260nw-2244243647.jpg"
+    },
+    {
+        "workoutType": "shoulders",
+        "name": "Overhead Press",
+        "description": "The primary movement for building strong, powerful shoulders.",
+        "imageURL": "https://image.shutterstock.com/image-photo/authentic-image-fit-man-lifting-260nw-2313627581.jpg"
+    },
+    {
+        "workoutType": "shoulders",
+        "name": "Dumbbell Lateral Raise",
+        "description": "Targets the lateral deltoids to create shoulder width.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-woman-lifting-dumbbells-in-260nw-2121303248.jpg"
+    },
+    {
+        "workoutType": "chest",
+        "name": "Pushups",
+        "description": "A versatile bodyweight exercise for chest and triceps.",
+        "imageURL": "https://gymvisual.com/12250-catalog_default/3-4-sit-up.jpg"
+    },
+    {
+        "workoutType": "back",
+        "name": "Pull-ups",
+        "description": "Challenging bodyweight exercise for back width and arm strength.",
+        "imageURL": "https://image.shutterstock.com/image-photo/dedicated-serious-fit-woman-sweat-260nw-1959828556.jpg"
+    },
+    {
+        "workoutType": "legs",
+        "name": "Leg Press",
+        "description": "Allows for heavy loading of the legs with reduced back strain.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-asian-man-does-dumbbell-260nw-2137089405.jpg"
+    },
+    {
+        "workoutType": "arms",
+        "name": "Hammer Curls",
+        "description": "Targets the brachialis and brachioradialis for forearm and bicep thickness.",
+        "imageURL": "https://image.shutterstock.com/image-photo/young-handsome-muscular-man-exercising-260nw-2184654515.jpg"
+    },
+    {
+        "workoutType": "shoulders",
+        "name": "Front Raises",
+        "description": "Isolates the anterior deltoids.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-woman-lifting-dumbbells-in-260nw-2121303248.jpg"
+    },
+    {
+        "workoutType": "chest",
+        "name": "Pec Deck Fly",
+        "description": "Isolates the chest muscles for a deep stretch and squeeze.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-woman-trains-chest-muscles-260nw-2172772529.jpg"
+    },
+    {
+        "workoutType": "back",
+        "name": "Seated Cable Row",
+        "description": "Targets the middle back and improves posture.",
+        "imageURL": "https://image.shutterstock.com/image-vector/man-doing-bent-over-barbell-260nw-1955931211.jpg"
+    },
+    {
+        "workoutType": "legs",
+        "name": "Calf Raises",
+        "description": "Isolates the gastrocnemius and soleus muscles.",
+        "imageURL": "https://image.shutterstock.com/image-photo/fit-asian-man-does-dumbbell-260nw-2137089405.jpg"
+    }
+]

@@ -10,10 +10,10 @@ const jwt = require('jsonwebtoken');
 
 const app = express();
 const corsOptions = {
-    origin: 'http://localhost:4173', // Replace with your frontend URL
-    credentials: true, // Allow credentials (cookies) to be included
-  };
-  
+  origin: 'http://localhost:4173', // Replace with your frontend URL
+  credentials: true, // Allow credentials (cookies) to be included
+};
+
 
 app.use(cookieParser());
 app.use(cors(corsOptions));
@@ -29,7 +29,7 @@ app.get('/api/check-auth', (req, res) => {
   const token = req.cookies.jwt;
   if (!token) {
     console.log('no token');
-    return res.json({ isLoggedIn: false }); 
+    return res.json({ isLoggedIn: false });
   }
 
   try {
@@ -38,7 +38,7 @@ app.get('/api/check-auth', (req, res) => {
     return res.json({ isLoggedIn: true });
   } catch (err) {
     console.log(err);
-    return res.json({ isLoggedIn: false });  
+    return res.json({ isLoggedIn: false });
   }
 });
 module.exports = app;

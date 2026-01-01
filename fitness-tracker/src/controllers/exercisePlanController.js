@@ -1,6 +1,7 @@
 const ExercisePlan = require('../models/ExercisePlan');
 const Workout = require('../models/Workout');
 
+
 const getExercisePlans = async (req, res) => {
   console.log('getExercise plans');
   const userId = req.user._id;
@@ -34,7 +35,7 @@ const createExercisePlan = async (req, res) => {
 
   try {
     const userId = req.user._id;
-    const {  name, workouts } = req.body;
+    const { name, workouts } = req.body;
     const newPlan = new ExercisePlan({ userId, name, workouts });
     await newPlan.save();
     res.status(201).json(newPlan);
@@ -53,7 +54,7 @@ const deleteExercisePlan = async (req, res) => {
     }
     res.status(200).json({ message: 'Deleted the plan' });
   } catch (error) {
- 
+
     res.status(500).json({ message: 'Something went wrong', error });
   }
 };
@@ -76,15 +77,15 @@ const getWorkouts = async (req, res) => {
 const updateExercisePlan = async (req, res) => {
   try {
     const userId = req.user._id;
-    const {  name, workouts } = req.body;
+    const { name, workouts } = req.body;
     const { exercisePlanId } = req.params;
-    const existingPlan =await ExercisePlan.findByIdAndUpdate(exercisePlanId,{ userId, name, workouts })
+    const existingPlan = await ExercisePlan.findByIdAndUpdate(exercisePlanId, { userId, name, workouts })
     await existingPlan.save();
-    res.status(201).json({message: 'Updated successfully'});
+    res.status(201).json({ message: 'Updated successfully' });
   } catch (error) {
     res.status(500).json({ message: 'Something went wrong', error });
   }
 };
 
 
-module.exports = { getExercisePlans, createExercisePlan, getWorkouts ,deleteExercisePlan, updateExercisePlan, getExercisePlanbyId};
+module.exports = { getExercisePlans, createExercisePlan, getWorkouts, deleteExercisePlan, updateExercisePlan, getExercisePlanbyId };
