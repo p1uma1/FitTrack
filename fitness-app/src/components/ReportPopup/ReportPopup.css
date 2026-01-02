@@ -1,61 +1,141 @@
-:root {
-  --whitish: #ffffff;          /* White background */
-  --light-grey: #f5f5f5;       /* Light grey background */
-  --red: #dd3333;              /* Red color */
-  --black: #000000;            /* Black color */
-  --dark-background: #121212;  /* Dark background (very dark grey/black) */
-  --text-light-grey: #d3d3d3;  /* Light grey text */
-  --text-dark-grey: #666666;   /* Dark grey text */
-}
-
 .report-popup {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: var(--whitish);
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  width: 600px;
-  max-width: 90%;
-  z-index: 1000;
-  padding: 20px;
+  background-color: var(--bg-card);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #1a1a1f 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+  border-radius: 24px;
+  width: 850px;
+  max-width: 95%;
+  z-index: 2000;
+  padding: 48px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .popup-content {
   position: relative;
+  color: var(--text-primary);
+}
+
+.popup-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 24px;
+}
+
+.popup-header h2 {
+  font-size: 2.25rem;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.popup-header p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  font-weight: 400;
 }
 
 .close-button {
-  color: white;
-  background-color: var(--red);
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   cursor: pointer;
-  font-size: 24px;
-  z-index: 1000; /* Ensure it's above other elements */
+  font-size: 1.5rem;
   position: absolute;
-  top: 10px;
-  right: 10px;
-
+  top: -24px;
+  right: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
 }
 
 .close-button:hover {
-  color: var(--red);
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 62, 62, 0.4);
 }
 
 .s1 {
-  margin-top: 40px;
+  margin-top: 10px;
 }
 
-.s1 .MuiCharts-root {
-  color: var(--black); /* For the chart text color */
+/* Material UI Chart Styling */
+.MuiCharts-root {
+  overflow: visible !important;
 }
 
-.MuiCharts-legend {
-  color: var(--text-dark-grey); /* For the legend text color */
+.MuiCharts-legend text {
+  fill: #ffffff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-.MuiCharts-root .MuiChart-gridLine {
-  stroke: var(--light-grey); /* For the grid lines */
+.MuiCharts-axis text,
+.MuiCharts-axis tspan {
+  fill: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+}
+
+.MuiCharts-axis .MuiCharts-axis-label {
+  fill: #ffffff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.MuiCharts-grid-line {
+  stroke: var(--glass-border) !important;
+  stroke-dasharray: 4 4;
+}
+
+.MuiCharts-axis-line,
+.MuiCharts-axis-tick {
+  stroke: var(--glass-border) !important;
+}
+
+.MuiLineElement-root {
+  stroke-width: 3px !important;
+  filter: drop-shadow(0 0 8px rgba(255, 62, 62, 0.3));
+}
+
+.MuiAreaElement-root {
+  fill-opacity: 0.1 !important;
+}
+
+.MuiMarkElement-root {
+  stroke: var(--bg-card) !important;
+  stroke-width: 2px !important;
+  scale: 1.2;
+}
+
+.MuiChartsTooltip-root {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.MuiChartsTooltip-table {
+  color: var(--text-primary) !important;
 }

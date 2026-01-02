@@ -1,91 +1,105 @@
-:root {
-  --whitish: #ffffff;         /* White background */
-  --light-grey: #f5f5f5;     /* Light grey background */
-  --red: #dd3333;            /* Red color */
-  --black: #000000;          /* Black color */
-  --text-light-grey: #d3d3d3;/* Light grey text */
-  --text-dark-grey: #666666; /* Dark grey text */
-  --primary-color: #dd3333;  /* Primary color (red) */
-  --background-color: #333333;/* Dark background */
-  --text-color: #ffffff;     /* White text */
-  --border-color: #444444;   /* Dark grey border */
-  --hover-color: #dd3333;    /* Hover color for all components */
-}
-
 nav {
-  background-color: var(--black);
-  height: 60px;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  height: 72px;
   display: flex;
-  justify-content: center; /* Center all items */
+  justify-content: space-between;
   align-items: center;
-  padding: 0 50px; /* Keep original padding for larger screens */
+  padding: 0 10%;
   position: sticky;
   top: 0;
-  z-index: 10;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
-  font-size: 1.2rem;
-  color: var(--text-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  gap: 30px;
+  z-index: 1000;
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+}
+
+nav.scrolled {
+  height: 64px;
+  background-color: rgba(10, 10, 11, 0.9);
 }
 
 nav img {
-  height: 100px; /* Increase the height of the logo */
-  width: auto; /* Keep the width auto to maintain aspect ratio */
+  height: 100px;
+  width: auto;
+  transition: transform 0.3s ease;
 }
 
-nav a {
-  text-decoration: none;
-  color: var(--text-color);
-  transition: 0.3s ease-in-out;
+nav img:hover {
+  transform: scale(1.05);
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a,
 nav button {
-  background-color: var(--black);
-  border: none;
-  outline: none;
-  cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  color: var(--text-secondary);
   font-weight: 500;
-  font-size: 1.2rem;
-  color: var(--text-color);
-  transition: 0.3s ease-in-out;
-  padding: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  position: relative;
 }
 
-/* Consistent hover styles */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
 nav a:hover,
 nav button:hover {
-  color: var(--hover-color); /* Change color to the hover color */
-  background-color: transparent; /* Optional: keep button background transparent */
+  color: var(--text-primary);
+}
+
+nav .active {
+  color: var(--text-primary);
+}
+
+nav .active::after {
+  width: 100%;
+}
+
+/* Specific logout button style if needed */
+.logout-btn {
+  color: var(--danger) !important;
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   nav {
-    padding: 0 20px; /* Reduce padding for mobile */
-    flex-direction: row; /* Keep items in a row for larger screens */
-    gap: 15px; /* Reduce gap */
-  }
-
-  nav img {
-    height: 80px; /* Adjust logo height for mobile */
-  }
-
-  nav a, nav button {
-    font-size: 1rem; /* Slightly smaller font size for mobile */
-    padding: 8px; /* Adjust padding for mobile buttons */
+    padding: 0 5%;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   nav {
-    font-size: 0.9rem; /* Smaller font size for very small screens */
-    padding: 0 10px; /* Further reduce padding */
+    height: 64px;
+    padding: 0 24px;
   }
 
-  nav img {
-    height: 60px; /* Smaller logo for mobile */
+  .nav-links {
+    gap: 16px;
+  }
+
+  nav a,
+  nav button {
+    font-size: 0.85rem;
   }
 }

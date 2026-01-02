@@ -1,63 +1,80 @@
 .profile-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #121212;
-    color: #e0e0e0;
-    min-height: 100vh;
-    padding: 20px;
-    font-family: 'Arial', sans-serif;
-  }
-  
-  .profile-header {
-    background: #1f1f1f;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    margin-bottom: 20px;
-  }
-  
-  .profile-header h1 {
-    margin: 0;
-    color: #ff5733; /* Your primary color */
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: calc(100vh - 72px);
+  padding: 40px 20px;
+}
+
+.profile-header {
+  width: 100%;
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(rgba(20, 20, 23, 0.8), rgba(20, 20, 23, 0.8)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1000');
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 32px;
+}
+
+.profile-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: var(--text-primary);
+}
+
+.profile-content {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 800px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+}
+
+.profile-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+
+.profile-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-info-item label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.profile-info-item p {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+
+  .profile-header,
   .profile-content {
-    background: #1f1f1f;
-    width: 100%;
-    max-width: 600px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    padding: 20px;
+    padding: 32px 24px;
   }
-  
-  .profile-info {
-    display: flex;
-    flex-direction: column;
+
+  .profile-header h1 {
+    font-size: 2rem;
+    color: var(--text-primary);
   }
-  
-  .profile-info-item {
-    margin-bottom: 15px;
-  }
-  
-  .profile-info-item label {
-    font-weight: bold;
-    color: #ff5733; /* Your primary color */
-  }
-  
-  .profile-info-item p {
-    margin: 5px 0;
-  }
-  
-  @media (max-width: 600px) {
-    .profile-content {
-      padding: 15px;
-    }
-  
-    .profile-info-item {
-      margin-bottom: 10px;
-    }
-  }
-  
+}

@@ -58,17 +58,17 @@ const UpdateExercisePlan: React.FC = () => {
             'Content-Type': 'application/json',
           },
         });
-        
+
         const data = await response.json();
         console.log(data, " exercise plan data");
 
         setExercisePlanName(data.name);
         setSelectedWorkouts(data.workouts.map((workout: any) => ({
-          _id: workout.workout,
-          workoutType: '', // Add the workoutType if available in your backend response
-          name: '', // Add the name if available in your backend response
-          description: '', // Add the description if available in your backend response
-          imageURL: '', // Add the imageURL if available in your backend response
+          _id: workout.workout._id,
+          workoutType: workout.workout.workoutType,
+          name: workout.workout.name,
+          description: workout.workout.description,
+          imageURL: workout.workout.imageURL,
           sets: workout.sets,
           reps: workout.reps,
         })));
@@ -158,9 +158,10 @@ const UpdateExercisePlan: React.FC = () => {
         <div>
           <h3>Available Workouts</h3>
           <ul>
-            {filteredWorkouts.map(workout => (
+            {filteredWorkouts.map((workout, index) => (
               <li key={workout._id}>
-                <div>
+                <div className="workout-item">
+                  <span className="index-number">{index + 1}</span>
                   <img src={workout.imageURL} alt={workout.name} width="50" />
                   <span>{workout.name} ({workout.workoutType})</span>
                   <button type="button" onClick={() => handleAddWorkout(workout)}>
@@ -175,28 +176,31 @@ const UpdateExercisePlan: React.FC = () => {
           <h3>Selected Workouts</h3>
           <div className="selected-workouts">
             {selectedWorkouts.map((workout, index) => (
-              <div key={index}>
+              <div key={index} className="selected-workout-item">
+                <span className="index-number">{index + 1}</span>
                 <img src={workout.imageURL} alt={workout.name} width="50" />
-                <span>{workout.name} ({workout.workoutType})</span>
-                <div>
-                  <label>
-                    Sets:
-                    <input
-                      type="number"
-                      value={workout.sets}
-                      onChange={(e) => handleSetChange(index, parseInt(e.target.value))}
-                      required
-                    />
-                  </label>
-                  <label>
-                    Reps:
-                    <input
-                      type="number"
-                      value={workout.reps}
-                      onChange={(e) => handleRepsChange(index, parseInt(e.target.value))}
-                      required
-                    />
-                  </label>
+                <div className="workout-details">
+                  <span className="workout-name">{workout.name} ({workout.workoutType})</span>
+                  <div className="workout-inputs">
+                    <label>
+                      Sets:
+                      <input
+                        type="number"
+                        value={workout.sets}
+                        onChange={(e) => handleSetChange(index, parseInt(e.target.value))}
+                        required
+                      />
+                    </label>
+                    <label>
+                      Reps:
+                      <input
+                        type="number"
+                        value={workout.reps}
+                        onChange={(e) => handleRepsChange(index, parseInt(e.target.value))}
+                        required
+                      />
+                    </label>
+                  </div>
                 </div>
               </div>
             ))}

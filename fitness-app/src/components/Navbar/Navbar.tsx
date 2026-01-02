@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { storage } from "../../assets/firebaseConfig"; // Import your storage here
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { storage } from "../../assets/firebaseConfig";
 import { ref, getDownloadURL } from 'firebase/storage';
 import "./Navbar.css";
-
 
 interface NavbarProps {
   isLoggedIn: boolean;
@@ -13,19 +12,28 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, setIsLoggedIn, onAboutClick }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [imageUrl, setImageUrl] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const fetchImage = async () => {
       try {
-        const imageRef = ref(storage, 'gs://taskmanager-b3c80.appspot.com/Fitness_Tracker-removebg-preview.png'); // Replace with your image path
+        const imageRef = ref(storage, 'gs://taskmanager-b3c80.appspot.com/Fitness_Tracker-removebg-preview.png');
         const url = await getDownloadURL(imageRef);
         setImageUrl(url);
       } catch (error) {
         console.error('Error fetching image:', error);
       }
     };
-
     fetchImage();
   }, []);
 
@@ -38,38 +46,38 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, setIsLoggedIn, onAboutClick
           'Content-Type': 'application/json',
         },
       });
-      if(response.ok){
-      setIsLoggedIn(false);
-      navigate('/preview');}
+      if (response.ok) {
+        setIsLoggedIn(false);
+        navigate('/');
+      }
     } catch (error) {
-      console.error('Error status:', error);
+      console.error('Logout error:', error);
     }
   };
 
-  const handleProfileClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (!isLoggedIn) {
-      e.preventDefault();
-    } else {
-      navigate("/profile");
-    }
-  };
+  const isActive = (path: string) => location.pathname === path ? "active" : "";
 
   return (
-    <nav>
-      {imageUrl && <img src={imageUrl} alt="Logo" />} {/* Adjust styles as needed */}
-      
-      <Link to="/">Home</Link>
-      <a href="#" className="about-link" onClick={onAboutClick}>About</a> {/* Changed to className */}
-      <Link to="/profile" onClick={handleProfileClick}>
-        Profile
+    <nav className={scrolled ? 'scrolled' : ''}>
+      <Link to="/" className="nav-logo">
+        {imageUrl ? <img src={imageUrl} alt="Logo" /> : <div className="logo-placeholder">FitTrack</div>}
       </Link>
-      {isLoggedIn ? (
-        <button onClick={handleLogoutClick}>
-          LogOut
-        </button>
-      ) : (
-        <button onClick={() => navigate('/login')}>LogIn</button>
-      )}
+
+      <div className="nav-links">
+        <Link to="/" className={isActive("/")}>Home</Link>
+        <a href="#about" className={`about-link ${isActive("#about")}`} onClick={onAboutClick}>About</a>
+        <Link to="/profile" className={isActive("/profile")}>Profile</Link>
+
+        {isLoggedIn ? (
+          <button onClick={handleLogoutClick} className="logout-btn">
+            LogOut
+          </button>
+        ) : (
+          <button onClick={() => navigate('/login')} className="login-btn">
+            LogIn
+          </button>
+        )}
+      </div>
     </nav>
   );
 };

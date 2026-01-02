@@ -15,9 +15,9 @@ interface ReportPopupProps {
 }
 
 const ReportPopup: React.FC<ReportPopupProps> = ({ report, onClose }) => {
-  const color = 'var(--red)'; // Changed from yellow to red
+  const color = '#ff3e3e'; // Using primary hex directly for JS consistency or var(--primary)
   const chartsParams = {
-    height: 300,
+    height: 350,
   };
   const [dataS1, setDataS1] = useState<{
     data: number[];
@@ -44,7 +44,7 @@ const ReportPopup: React.FC<ReportPopupProps> = ({ report, onClose }) => {
       color: color,
       xAxis: {
         data: dataForXAxis,
-        label: 'Last 10 Days',
+        label: 'Timeline',
         scaleType: 'time',
       },
     });
@@ -56,31 +56,35 @@ const ReportPopup: React.FC<ReportPopupProps> = ({ report, onClose }) => {
 
   return (
     <div className='report-popup'>
-      <div className='popup-content'>
       <button className="close-button" onClick={() => {
-  console.log('Close button clicked inside ReportPopup'); // This should print
-  onClose(); // Ensure this function is called after the log
-}}>
-  <CloseIcon />
-</button>
+        onClose();
+      }}>
+        <CloseIcon />
+      </button>
+      <div className='popup-content'>
+        <div className="popup-header">
+          <h2>{report.type} Report</h2>
+          <p>Visualizing your recent activity and performance metrics</p>
+        </div>
 
         <div className='s1'>
           {dataS1 && (
             <LineChart
               xAxis={[
                 {
-                  id: 'Day',
+                  id: 'Timeline',
                   data: dataS1.xAxis.data,
-                   scaleType: dataS1.xAxis.scaleType as "time",
-                  label: dataS1.xAxis.label,
-                  valueFormatter: (date: Date) => date.getDate().toString(),
+                  scaleType: dataS1.xAxis.scaleType as "time",
+                  // Removing explicit label to reduce clutter
+                  valueFormatter: (date: Date) => date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
                 },
               ]}
               series={[
                 {
                   data: dataS1.data,
-                  label: dataS1.title,
+                  label: `${report.type} (${report.unit})`,
                   color: dataS1.color,
+                  area: true, // Ading area for better viz
                 },
               ]}
               {...chartsParams}

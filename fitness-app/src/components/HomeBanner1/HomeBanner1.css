@@ -1,224 +1,165 @@
-:root {
-  --whitish: #ffffff;          /* White background */
-  --light-grey: #f5f5f5;       /* Light grey background */
-  --red: #dd3333;              /* Red color */
-  --black: #000000;            /* Black color */
-  --dark-background: #121212;  /* Dark background (very dark grey/black) */
-  --text-light-grey: #d3d3d3;  /* Light grey text */
-  --text-dark-grey: #666666;   /* Dark grey text */
-  --button-text: #000000;      /* Black text color for buttons */
-}
-
-/* Main container for cards */
 .meters {
   display: flex;
   flex-wrap: wrap;
   height: fit-content;
   justify-content: space-around;
-  padding: 30px;
-  background-image: url('https://fitnessfactorymaine.com/wp-content/uploads/2017/01/slider_01.jpg');
-  background-size: cover;            /* Ensures the image covers the section without repeating */
-  background-position: center center; /* Centers the image */
-  background-repeat: no-repeat;       /* Prevents the image from repeating */
-  background-attachment: relative;       
-  background-color: var(--dark-background);
+  padding: 80px 5%;
+  background: linear-gradient(rgba(10, 10, 11, 0.85), rgba(10, 10, 11, 0.85)),
+    url('https://fitnessfactorymaine.com/wp-content/uploads/2017/01/slider_01.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 /* For small screens or mobile devices */
 @media (max-width: 768px) {
   .meters {
-    background-size: cover;  /* Adjusts for mobile view */
-    background-position: top; /* Adjust to focus on the top part of the image */
+    background-size: cover;
+    /* Adjusts for mobile view */
+    background-position: top;
+    /* Adjust to focus on the top part of the image */
   }
 }
 
 /* For medium screen sizes (tablets) */
 @media (min-width: 769px) and (max-width: 1024px) {
   .meters {
-    background-size: contain;  /* Ensures the image is contained within the section */
-    background-position: center; /* Center the image on larger screens */
+    background-size: contain;
+    /* Ensures the image is contained within the section */
+    background-position: center;
+    /* Center the image on larger screens */
   }
 }
 
 /* For large screens (desktops) */
 @media (min-width: 1025px) {
   .meters {
-    background-size: cover;  /* Fills the container while maintaining the aspect ratio */
-    background-position: center; /* Centers the image */
+    background-size: cover;
+    /* Fills the container while maintaining the aspect ratio */
+    background-position: center;
+    /* Centers the image */
   }
 }
 
 
 .meter-card {
-  background: transparent;
-  border: 1px solid var(--whitish);
-  border-radius: 15px;
-  margin: 20px;
-  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  margin: 16px;
+  padding: 32px;
   height: auto;
-  width: calc(33% - 40px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: calc(33% - 32px);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
 }
 
 .meter-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.7);
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
 }
 
 .meter-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--whitish);
-  padding-bottom: 10px;
-  margin-bottom: 15px;
-}
-
-.meter-card-header-box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .meter-card-header-box-name {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--whitish); /* Whitish for header */
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.05em;
 }
 
 .meter-card-header-box-value {
-  font-size: 1.2rem;
-  color: var(--light-grey); /* Light grey for value */
+  font-size: 1.1rem;
+  color: var(--text-secondary);
 }
 
 .meter-button-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 24px;
 }
 
 button.meter-card-button {
-  background-color: transparent; /* Transparent background */
-  border: 2px solid var(--red);  /* Red border */
-  border-radius: 5px;
-  color: var(--light-grey);             /* Red text color */
+  background-color: transparent;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
   cursor: pointer;
-  padding: 10px 20px;
-  font-size: 1rem;
-  transition: background-color 0.3s, color 0.3s;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 button.meter-card-button:hover {
-  background-color: var(--red);  /* Red background on hover */
-  color: var(--whitish);         /* White text on hover */
+  background-color: var(--primary);
+  box-shadow: 0 0 15px var(--accent-glow);
 }
-
 
 .input-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 15px;
+  margin-top: 20px;
+  gap: 12px;
 }
 
 input[type="number"] {
-  border: 1px solid var(--light-grey); /* Light grey border */
-  border-radius: 5px;
-  padding: 10px;
-  margin-right: 10px;
-  width: 60%;
-  background-color: var(--dark-background); /* Dark background for input */
-  color: var(--whitish); /* Whitish text for input */
-  transition: border-color 0.3s;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
 }
 
 input[type="number"]:focus {
-  border-color: var(--whitish);
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--accent-glow);
 }
 
-input[type="number"]::placeholder {
-  color: var(--light-grey); /* Light grey placeholder */
-  opacity: 0.7;
+.meter-card-footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.meter-card-footer a {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.meter-card-footer a:hover {
+  color: var(--primary);
 }
 
 /* Responsive adjustments */
 @media (max-width: 1200px) {
   .meter-card {
-    width: calc(50% - 40px);
+    width: calc(50% - 32px);
   }
 }
 
 @media (max-width: 768px) {
   .meter-card {
-    width: calc(100% - 40px);
-    margin: 10px;
-    padding: 15px;
-  }
-
-  .meter-card-header-box-name {
-    font-size: 1.2rem;
-  }
-
-  .meter-card-header-box-value {
-    font-size: 1rem;
+    width: calc(100% - 32px);
   }
 
   .input-container {
     flex-direction: column;
     align-items: stretch;
   }
-
-  input[type="number"] {
-    width: 100%;
-    margin-right: 0;
-    margin-bottom: 10px;
-  }
-
-  button.meter-card-button {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .meter-card-header-box-name {
-    font-size: 1rem;
-  }
-
-  .meter-card-header-box-value {
-    font-size: 0.9rem;
-  }
-
-  .input-container {
-    margin-top: 10px;
-  }
-
-  input[type="number"] {
-    padding: 8px;
-  }
-
-  button.meter-card-button {
-    padding: 8px 10px;
-    font-size: 0.9rem;
-  }
-}
-
-.meter-card-footer {
-  margin-top: 20px;
-  text-align: center;
-  color: var(--whitish); /* Whitish for footer text */
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
-.meter-card-footer a {
-  color: var(--whitish);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.meter-card-footer a:hover {
-  color: var(--red); /* Adjust hover color for links */
 }

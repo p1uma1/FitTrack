@@ -1,4 +1,5 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import './HomeBanner2.css';
 
@@ -7,9 +8,10 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 // Import required modules
-import { Pagination } from 'swiper/modules';
+import { Pagination, Autoplay } from 'swiper/modules';
 
 const HomeBanner2 = () => {
+  const navigate = useNavigate();
   const [workouts, setWorkouts] = useState<any[]>([]);
 
   const getWorkouts = async () => {
@@ -47,71 +49,49 @@ const HomeBanner2 = () => {
   }, []);
 
   return (
-    <div>
-      <h1 className='head1-workouts'>Workouts</h1>
+    <div className='home-banner-2-container'>
+      <h1 className='head1-workouts'>Explore Workouts</h1>
 
       <Swiper
         slidesPerView={1}
-        spaceBetween={10}
+        spaceBetween={20}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+        }}
         pagination={{
           clickable: true,
+          dynamicBullets: true,
         }}
         breakpoints={{
-          '@0.00': {
-            slidesPerView: 1,
-            spaceBetween: 10,
-          },
-          '@0.75': {
+          640: {
             slidesPerView: 2,
             spaceBetween: 20,
           },
-          '@1.00': {
-            slidesPerView: 3,
-            spaceBetween: 40,
-          },
-          '@1.50': {
+          1024: {
             slidesPerView: 4,
-            spaceBetween: 50,
+            spaceBetween: 30,
           },
         }}
-        modules={[Pagination]}
+        modules={[Pagination, Autoplay]}
         className="mySwiper"
       >
         {workouts.map((item: any, index: number) => (
           <SwiperSlide key={index}>
             <div
-              className='swiper-slide'
-              style={{
-                backgroundImage: `url(${item.imageUrl})`,
-                backgroundSize: '75%', // Set the size to 75% of the container
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                height: '300px', // Keep this height or adjust as needed
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-              
-              
+              className='swiper-slide-card'
               onClick={() => {
-                window.location.href = `/workouts/${item.type}`;
+                navigate(`/workouts/${item.type}`);
               }}
             >
-              {/* Card header at the top */}
-              <div className='card-header' style={{
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                color: 'white',
-                width: '100%',
-                textAlign: 'center',
-                padding: '10px 0',
-                fontSize: '1.25rem',
-                fontWeight: 'bold'
-              }}>
+              <img
+                src={item.imageUrl}
+                alt={item.type}
+                className='workout-icon'
+              />
+              <div className='card-title'>
                 {item.type}
               </div>
-
-              
             </div>
           </SwiperSlide>
         ))}

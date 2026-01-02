@@ -20,14 +20,15 @@ const getExercisePlanbyId = async (req, res) => {
   const { exercisePlanId } = req.params;
 
   try {
-    const exercisePlan = await ExercisePlan.findById(exercisePlanId);
+    const exercisePlan = await ExercisePlan.findById(exercisePlanId).populate('workouts.workout');
     if (!exercisePlan) {
       console.log('failed');
       return res.status(404).json({ message: 'Exercise plan not found' });
     }
     res.status(200).json(exercisePlan);
   } catch (error) {
-    res.status(500).json({ message: 'Something went wrong', error });
+    console.error('Error in getExercisePlanbyId:', error);
+    res.status(500).json({ message: 'Something went wrong', error: error.message });
   }
 };
 
@@ -70,7 +71,8 @@ const getWorkouts = async (req, res) => {
 
     res.status(200).json(exercisePlan.workouts);
   } catch (error) {
-    res.status(500).json({ message: 'Something went wrong', error });
+    console.error('Error in getWorkouts:', error);
+    res.status(500).json({ message: 'Something went wrong', error: error.message });
   }
 };
 

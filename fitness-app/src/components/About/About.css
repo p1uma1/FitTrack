@@ -1,14 +1,14 @@
 .about-footer {
-  background-color: #121212; /* Maintain the original background for the footer */
-  color: var(--text-light-grey);
+  background-color: var(--bg-dark);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--glass-border);
 }
 
 .social-media {
-  color: var(--text-light-grey);
   display: flex;
   justify-content: center;
-  padding: 16px;
-  border-bottom: 1px solid #4a4a4a;
+  padding: 24px;
+  border-bottom: 1px solid var(--glass-border);
 }
 
 .social-media-left {
@@ -18,119 +18,78 @@
 @media (min-width: 992px) {
   .social-media-left {
     display: block;
-    margin-right: 20px;
+    margin-right: 32px;
+    font-weight: 500;
+    color: var(--text-primary);
   }
 }
 
 .social-media-right {
-  display: flex; /* Ensure social media icons are evenly spaced */
+  display: flex;
+  gap: 20px;
 }
 
 .social-media-right a {
-  color: var(--text-light-grey);
-  margin: 0 8px; /* Add uniform margin */
-  transition: color 0.3s;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  transition: all 0.2s ease;
 }
 
 .social-media-right a:hover {
-  color: var(--text-dark-grey);
+  color: var(--primary);
+  transform: translateY(-2px);
 }
 
 .footer-container {
-  padding: 32px;
-  display: flex; /* Use flexbox for footer layout */
-  justify-content: space-between; /* Distribute columns evenly */
-  flex-wrap: wrap; /* Allow columns to wrap on smaller screens */
-  text-align: center; /* Center align text */
+  padding: 60px 5%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
 }
 
 .col {
-  display: flex; /* Use flexbox for the column */
-  flex-direction: column; /* Stack children vertically */
-  align-items: center; /* Center align items horizontally */
-  margin: 0 16px; /* Adjust margins for consistency */
-  flex: 1; /* Allow columns to grow equally */
-  min-width: 200px; /* Set a minimum width for responsiveness */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .footer-title {
-  color: var(--white);
-  font-size: 1.5rem; /* Title size */
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
   text-transform: uppercase;
-  font-weight: bold;
-  margin-bottom: 8px; /* Adjust margin for better spacing */
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
 }
 
 .text-reset {
-  color: var(--text-dark-grey); /* Set text color to dark grey */
-  font-size: 0.9rem; /* Smaller text size */
-  text-align: center; /* Center align text */
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
 }
 
 .text-reset:hover {
-  color: var(--text-light-grey); /* Change color on hover */
+  color: var(--primary);
 }
 
-.footer-container p, 
-.footer-container a {
-  color: white;
-  margin-bottom: 4px; /* Smaller margin for better balance */
-}
-
-.footer-container a:hover {
-  color: #999;
-  text-decoration: none;
+.footer-container p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 .footer-copyright {
-  background-color: var(--black); /* Darker color just for the copyright section */
-  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 24px;
   text-align: center;
-  color: white;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--glass-border);
 }
 
-/* Button styling */
-button {
-  background-color: var(--red); /* Button background color */
-  color: var(--white); /* Button text color */
-  padding: 12px 24px; /* Padding for a nice look */
-  border: none; /* Remove border */
-  cursor: pointer; /* Show pointer on hover */
-  transition: background-color 0.3s ease; /* Smooth hover transition */
-}
-
-button:hover {
-  background-color: #b32b2b; /* Darker red on hover */
-}
-
-/* Responsive Design */
 @media (max-width: 768px) {
   .footer-container {
-    flex-direction: column; /* Stack columns vertically on small screens */
-    align-items: center; /* Center align all items */
-  }
-
-  .col {
-    margin: 16px 0; /* Adjust margin for vertical spacing */
-  }
-
-  .social-media {
-    flex-direction: column; /* Stack social media icons vertically */
-    align-items: center; /* Center align */
-  }
-
-  .social-media-right {
-    justify-content: center; /* Center social media icons */
-  }
-}
-
-@media (max-width: 576px) {
-  .footer-title {
-    font-size: 1.25rem; /* Slightly reduce title size on very small screens */
-  }
-
-  .footer-container p, 
-  .footer-container a {
-    font-size: 0.85rem; /* Slightly reduce text size for better fit */
+    text-align: center;
   }
 }
